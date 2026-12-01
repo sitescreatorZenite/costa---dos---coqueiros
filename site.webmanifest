@@ -1,0 +1,13 @@
+{
+  "name": "Costa dos Coqueiros — Moda Praia",
+  "short_name": "Costa dos Coqueiros",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#F3EDE0",
+  "theme_color": "#1F3D2B",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "imagens/site/logo-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

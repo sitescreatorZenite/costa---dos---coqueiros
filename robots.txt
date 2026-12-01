@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sitescreatorzenite.github.io/costa-dos-coqueiros/sitemap.xml
