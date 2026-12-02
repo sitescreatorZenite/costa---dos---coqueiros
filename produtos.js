@@ -35,8 +35,8 @@ export const loja = {
 const listras = (a, b, c) => `repeating-linear-gradient(0deg, ${a} 0 3px, ${b} 3px 6px, ${c} 6px 9px)`;
 
 // Preços "a partir de" conforme a tabela de varejo enviada pela loja:
-// Biquíni R$ 75 · Maiô R$ 120 · Sunga R$ 60 (Vert R$ 75) · Cangas e vestidos R$ 45
-// Atacado (revenda, a partir de 10 peças): sunga R$ 38 · sunga Vert R$ 45 · biquíni a partir de R$ 38
+// Biquíni R$ 75 · Sunga R$ 60 (Vert R$ 75) · Cangas e vestidos R$ 45
+// Atacado (revenda, a partir de 10 peças): sunga R$ 38 · sunga Vert R$ 45 · biquíni a partir de R$ 38 · maiô R$ 65
 export const produtos = [
   {
     id: "01",
@@ -203,7 +203,8 @@ export const produtos = [
     id: "13",
     nome: "Maiô engana-mamãe off-white",
     categoria: "Maiôs",
-    preco: 120, precoAPartirDe: true,
+    preco: null, precoAPartirDe: false, // varejo: consultar pelo WhatsApp
+    atacado: { preco: 65, minimo: 10 },
     descricao: "Maiô engana-mamãe off-white, com recortes laterais e argolas com detalhe de estrela-do-mar.",
     modelagem: "Engana-mamãe",
     tamanhos: [],
@@ -216,7 +217,8 @@ export const produtos = [
     id: "14",
     nome: "Maiô engana-mamãe azul royal",
     categoria: "Maiôs",
-    preco: 120, precoAPartirDe: true,
+    preco: null, precoAPartirDe: false, // varejo: consultar pelo WhatsApp
+    atacado: { preco: 65, minimo: 10 },
     descricao: "Maiô engana-mamãe azul royal, com recorte lateral e argolas douradas.",
     modelagem: "Engana-mamãe",
     tamanhos: [],
@@ -229,7 +231,8 @@ export const produtos = [
     id: "15",
     nome: "Maiô amarração lateral off-white",
     categoria: "Maiôs",
-    preco: 120, precoAPartirDe: true,
+    preco: null, precoAPartirDe: false, // varejo: consultar pelo WhatsApp
+    atacado: { preco: 65, minimo: 10 },
     descricao: "Maiô off-white com amarração lateral em cordão preto.",
     modelagem: "Amarração lateral",
     tamanhos: [],

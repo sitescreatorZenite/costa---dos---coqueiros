@@ -337,6 +337,16 @@ p { max-width: 62ch; }
 .faixa__trilho svg { width: .7em; height: .7em; color: var(--folha); flex: none; }
 @keyframes faixa { to { transform: translateX(-50%); } }
 
+/* ---------- Venda em atacado (destaque) ---------- */
+.atacado {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem;
+  padding: clamp(1.75rem, 1rem + 3vw, 3rem) max(var(--margem), calc((100% - var(--largura)) / 2));
+  background: var(--mata); color: var(--areia);
+}
+.atacado__texto { display: grid; gap: .5rem; }
+.atacado__titulo { font-family: var(--serifa); font-style: italic; font-weight: 400; font-size: clamp(1.9rem, 1.2rem + 3vw, 3.4rem); line-height: 1.02; color: var(--sol); }
+.atacado__lista { color: var(--areia); font-size: 1.0625rem; }
+
 /* ---------- 4. Categorias ---------- */
 .categorias__lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(.75rem, 2vw, 1.5rem); }
 .categoria { display: grid; gap: .35rem; text-decoration: none; }
