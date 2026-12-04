@@ -12,14 +12,12 @@
    - id            código curto e único (ex.: "16")
    - nome          nome da peça
    - categoria     "Sungas", "Biquínis", "Maiôs" (ou outra que a loja vender)
-   - preco         número em reais (ex.: 75 ou 89.9). Use null se não houver.
-   - precoAPartirDe  true mostra "a partir de"; false mostra o preço exato
+   - preco         opcional: número em reais. Sem ele, o site não mostra preço
    - descricao     uma ou duas frases
    - modelagem     ex.: "Cortininha", "Meia-taça", "Engana-mamãe", "Boxer"
    - tamanhos      letras ["P","M","G"] ou números ["38","40"]. Vazio [] = o cliente informa na conversa
    - cores         lista de { nome, amostra } — amostra é a cor da bolinha (hex)
    - fotos         caminhos das fotos (.webp); a 1ª é a capa
-   - atacado       revenda: { preco, minimo (peças), aPartirDe } — omita se não houver
    - marca         ex.: "Vert"
    - disponibilidade  "disponivel", "esgotado" ou "consultar"
    - novidade      true para aparecer na faixa Novidades
@@ -34,16 +32,12 @@ export const loja = {
 
 const listras = (a, b, c) => `repeating-linear-gradient(0deg, ${a} 0 3px, ${b} 3px 6px, ${c} 6px 9px)`;
 
-// Preços "a partir de" conforme a tabela de varejo enviada pela loja:
-// Biquíni R$ 75 · Sunga R$ 60 (Vert R$ 75) · Cangas e vestidos R$ 45
-// Atacado (revenda, a partir de 10 peças): sunga R$ 38 · sunga Vert R$ 45 · biquíni a partir de R$ 38 · maiô R$ 65
+// A loja preferiu não mostrar preços no site: valores são informados pelo WhatsApp.
 export const produtos = [
   {
     id: "01",
     nome: "Sunga listrada branca",
     categoria: "Sungas",
-    preco: 60, precoAPartirDe: false,
-    atacado: { preco: 38, minimo: 10 },
     descricao: "Sunga boxer branca com faixa listrada em tons de azul e verde.",
     modelagem: "Boxer",
     tamanhos: [],
@@ -56,8 +50,6 @@ export const produtos = [
     id: "02",
     nome: "Sunga branca lisa",
     categoria: "Sungas",
-    preco: 60, precoAPartirDe: false,
-    atacado: { preco: 38, minimo: 10 },
     descricao: "Sunga boxer branca, sem estampa.",
     modelagem: "Boxer",
     tamanhos: [],
@@ -70,8 +62,6 @@ export const produtos = [
     id: "03",
     nome: "Sunga listrada azul-marinho",
     categoria: "Sungas",
-    preco: 60, precoAPartirDe: false,
-    atacado: { preco: 38, minimo: 10 },
     descricao: "Sunga boxer azul-marinho com listras em vermelho, branco e azul-claro.",
     modelagem: "Boxer",
     tamanhos: [],
@@ -84,8 +74,6 @@ export const produtos = [
     id: "04",
     nome: "Sunga azul royal",
     categoria: "Sungas",
-    preco: 60, precoAPartirDe: false,
-    atacado: { preco: 38, minimo: 10 },
     descricao: "Sunga boxer azul royal, lisa.",
     modelagem: "Boxer",
     tamanhos: [],
@@ -98,8 +86,6 @@ export const produtos = [
     id: "05",
     nome: "Sunga vermelha",
     categoria: "Sungas",
-    preco: 60, precoAPartirDe: false,
-    atacado: { preco: 38, minimo: 10 },
     descricao: "Sunga boxer vermelha, lisa.",
     modelagem: "Boxer",
     tamanhos: [],
@@ -112,8 +98,6 @@ export const produtos = [
     id: "06",
     nome: "Sunga amarela",
     categoria: "Sungas",
-    preco: 60, precoAPartirDe: false,
-    atacado: { preco: 38, minimo: 10 },
     descricao: "Sunga boxer amarela, lisa.",
     modelagem: "Boxer",
     tamanhos: [],
@@ -126,8 +110,6 @@ export const produtos = [
     id: "08",
     nome: "Sungas Vert azul-claro",
     categoria: "Sungas",
-    preco: 75, precoAPartirDe: false, marca: "Vert",
-    atacado: { preco: 45, minimo: 10 },
     descricao: "Sungas boxer da marca Vert em azul-claro, uma estampada e uma lisa.",
     modelagem: "Boxer",
     tamanhos: [],
@@ -143,8 +125,6 @@ export const produtos = [
     id: "09",
     nome: "Sungas coleção listrada",
     categoria: "Sungas",
-    preco: 60, precoAPartirDe: false,
-    atacado: { preco: 38, minimo: 10 },
     descricao: "Três sungas boxer azul-marinho com listras em combinações diferentes.",
     modelagem: "Boxer",
     tamanhos: [],
@@ -161,8 +141,6 @@ export const produtos = [
     id: "10",
     nome: "Biquíni cortininha verde",
     categoria: "Biquínis",
-    preco: 75, precoAPartirDe: true,
-    atacado: { preco: 38, minimo: 10, aPartirDe: true },
     descricao: "Biquíni cortininha verde, com top de amarrar e detalhe dourado em forma de estrela-do-mar.",
     modelagem: "Cortininha",
     tamanhos: [],
@@ -175,8 +153,6 @@ export const produtos = [
     id: "11",
     nome: "Biquíni cortininha azul royal",
     categoria: "Biquínis",
-    preco: 75, precoAPartirDe: true,
-    atacado: { preco: 38, minimo: 10, aPartirDe: true },
     descricao: "Biquíni cortininha azul royal em tecido brilhante, com top de amarrar.",
     modelagem: "Cortininha",
     tamanhos: [],
@@ -189,8 +165,6 @@ export const produtos = [
     id: "12",
     nome: "Biquíni meia-taça azul-claro",
     categoria: "Biquínis",
-    preco: 75, precoAPartirDe: true,
-    atacado: { preco: 38, minimo: 10, aPartirDe: true },
     descricao: "Biquíni azul-claro com top meia-taça e alças.",
     modelagem: "Meia-taça",
     tamanhos: [],
@@ -203,8 +177,6 @@ export const produtos = [
     id: "13",
     nome: "Maiô engana-mamãe off-white",
     categoria: "Maiôs",
-    preco: null, precoAPartirDe: false, // varejo: consultar pelo WhatsApp
-    atacado: { preco: 65, minimo: 10 },
     descricao: "Maiô engana-mamãe off-white, com recortes laterais e argolas com detalhe de estrela-do-mar.",
     modelagem: "Engana-mamãe",
     tamanhos: [],
@@ -217,8 +189,6 @@ export const produtos = [
     id: "14",
     nome: "Maiô engana-mamãe azul royal",
     categoria: "Maiôs",
-    preco: null, precoAPartirDe: false, // varejo: consultar pelo WhatsApp
-    atacado: { preco: 65, minimo: 10 },
     descricao: "Maiô engana-mamãe azul royal, com recorte lateral e argolas douradas.",
     modelagem: "Engana-mamãe",
     tamanhos: [],
@@ -231,8 +201,6 @@ export const produtos = [
     id: "15",
     nome: "Maiô amarração lateral off-white",
     categoria: "Maiôs",
-    preco: null, precoAPartirDe: false, // varejo: consultar pelo WhatsApp
-    atacado: { preco: 65, minimo: 10 },
     descricao: "Maiô off-white com amarração lateral em cordão preto.",
     modelagem: "Amarração lateral",
     tamanhos: [],

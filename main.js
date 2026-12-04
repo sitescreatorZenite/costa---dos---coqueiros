@@ -121,7 +121,7 @@ const trilho = $("[data-trilho]");
       <button type="button" data-produto="${p.id}">
         <span class="vitrine__foto">${fotoHTML(p.fotos[0], "")}</span>
         <span class="vitrine__nome">${p.nome}</span>
-        <span class="vitrine__preco">${textoPreco(p, { html: false })}</span>
+        
       </button>
     </li>`).join("");
   trilho.addEventListener("click", (e) => {

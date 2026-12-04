@@ -19,7 +19,7 @@ const moeda = (v) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(v);
 
 export function textoPreco(p, { html = true } = {}) {
-  if (p.preco == null) return "Preço pelo WhatsApp";
+  if (p.preco == null) return "";
   return p.precoAPartirDe ? (html ? `<small>a partir de</small> ${moeda(p.preco)}` : `a partir de ${moeda(p.preco)}`) : moeda(p.preco);
 }
 
@@ -110,7 +110,7 @@ export function iniciarCatalogo({ produtos, loja, aoAbrir = () => {}, aoFechar =
           </span>
           <span class="cartao__info">
             <span class="cartao__nome">${esc(p.nome)}</span>
-            <span class="cartao__preco">${textoPreco(p)}</span>
+            ${p.preco != null ? `<span class="cartao__preco">${textoPreco(p)}</span>` : ""}
             ${p.atacado ? `<span class="cartao__atacado">${textoAtacado(p)}</span>` : ""}
             <span class="cartao__cores">${(p.cores || []).map((c) => `<i class="amostra" style="background:${esc(c.amostra)}" title="${esc(c.nome)}"></i>`).join("")}</span>
           </span>
@@ -174,6 +174,7 @@ export function iniciarCatalogo({ produtos, loja, aoAbrir = () => {}, aoFechar =
     j.categoria.textContent = [atual.categoria, atual.modelagem].filter(Boolean).join(" — ");
     j.nome.textContent = atual.nome;
     j.preco.innerHTML = textoPreco(atual) + (atual.atacado ? `<span class="janela__atacado">${textoAtacado(atual)}</span>` : "");
+    j.preco.hidden = !j.preco.innerHTML;
     j.descricao.textContent = atual.descricao || "";
 
     // varejo ou atacado (revenda)
@@ -184,11 +185,11 @@ export function iniciarCatalogo({ produtos, loja, aoAbrir = () => {}, aoFechar =
       compra.dataset.jCompra = "";
       j.cores.before(compra);
     }
-    compra.hidden = !atual.atacado;
-    compra.innerHTML = atual.atacado ? `<legend>Tipo de compra</legend><div class="escolha__opcoes">
+    compra.hidden = false;
+    compra.innerHTML = `<legend>Tipo de compra</legend><div class="escolha__opcoes">
       <label class="chip"><input type="radio" name="j-compra" value="Varejo" checked><span>Varejo</span></label>
-      <label class="chip"><input type="radio" name="j-compra" value="Atacado para revenda (mín. ${atual.atacado.minimo || 10} peças)"><span>Atacado (mín. ${atual.atacado.minimo || 10} peças)</span></label>
-    </div>` : "";
+      <label class="chip"><input type="radio" name="j-compra" value="Atacado (revenda)"><span>Atacado</span></label>
+    </div>`;
 
     const cores = atual.cores || [];
     j.cores.innerHTML = cores.length ? `<legend>Cor</legend><div class="escolha__opcoes">${cores.map((c, i) => `
